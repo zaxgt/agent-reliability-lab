@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: agent-reliability-lab
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    region: frankfurt
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: FIREBASE_PROJECT_ID
+        value: agent-reliability-lab-4d076
+      - key: FRONTEND_ORIGIN
+        sync: false
