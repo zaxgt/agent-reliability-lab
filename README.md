@@ -10,6 +10,14 @@ I built this project to get experience with AI-assisted “vibe coding”, then 
 
 ![Landing page](screens/home.png)
 
+## Website update by [Zax](https://github.com/zaxgt) · 18 December 2026
+
+I added model charts to every experiment report. Compare success, accuracy, failure rate, average latency and estimated cost. Choose **Bars**, **Donut** or **Line**. The line view shows cumulative performance through the selected task. Your browser remembers the chart type. Transitions run by default and respect reduced-motion settings.
+
+Choose **Google Sheets** to copy a model summary or the full task table. Open a sheet and paste into A1. The summary leaves out prompts and answers. Use JSON when you need the exact original multiline text.
+
+![Experiment comparison with three model success rates](screens/comparison.png)
+
 ## First run on Windows
 
 The prepared workspace includes a compiled frontend. Double-click **Start-Lab.cmd** and keep its console open. It serves [the lab](http://127.0.0.1:8780) on loopback using Python with Pydantic 2. The launcher prefers a project virtual environment, then the bundled Codex Python runtime, then system Python. Stop it with Ctrl+C. A fresh Git checkout requires the build below.

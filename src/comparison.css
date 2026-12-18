@@ -1,0 +1,259 @@
+main {
+  animation: arrive 0.32s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes fillbar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes turn {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.trace,
+.plot polyline {
+  stroke-dasharray: 1;
+  animation: draw 0.7s ease-out;
+}
+.plot polygon,
+.chartBody,
+.stats b,
+article:has(progress),
+details[open] pre {
+  animation: fade 0.34s ease-out;
+}
+.plot circle,
+.series circle {
+  transition:
+    cx 0.2s,
+    cy 0.2s,
+    r 0.2s,
+    fill 0.2s;
+}
+.history,
+.sampleBar,
+.choice,
+select,
+input {
+  transition:
+    background 0.22s,
+    color 0.22s,
+    border-color 0.22s,
+    box-shadow 0.22s;
+}
+.history:hover {
+  background: #f4f8f2;
+}
+progress::-webkit-progress-value {
+  transition: width 0.34s ease-out;
+}
+.comparison .tabs button {
+  padding: 9px 13px;
+  font-size: 14px;
+  gap: 7px;
+}
+.comparison .tabs {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px;
+}
+.metrics {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 22px;
+  overflow: auto;
+}
+.metrics button {
+  font-size: 14px;
+  padding: 10px 0 12px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  color: #52645f;
+}
+.metrics button[aria-pressed="true"] {
+  border-color: #16654e;
+  color: #154335;
+  font-weight: 650;
+}
+.metrics button:hover {
+  background: none;
+  color: #16654e;
+}
+.chartBody {
+  padding: 22px 0;
+}
+.rings {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.dial {
+  text-align: center;
+  width: clamp(128px, 23%, 178px);
+  overflow-wrap: anywhere;
+}
+.dial svg {
+  display: block;
+  width: 100%;
+  margin-bottom: 5px;
+  fill: #173c31;
+  font-variant-numeric: tabular-nums;
+}
+.dial strong {
+  font-size: 16px;
+}
+.arc {
+  animation: turn 0.75s ease-out;
+  transition: stroke-dashoffset 0.32s ease;
+}
+.bars {
+  display: grid;
+  gap: 21px;
+  padding: 4px 0;
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(90px, 18%) 1fr minmax(85px, 12%);
+  gap: 18px;
+  align-items: center;
+  font-size: 15px;
+}
+.bar strong {
+  text-align: right;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  height: 22px;
+  background: #edf1eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.track div {
+  height: 100%;
+  border-radius: 4px;
+  transform-origin: left;
+  animation: fillbar 0.6s cubic-bezier(0.2, 0.7, 0.25, 1);
+  transition: width 0.35s ease;
+}
+.series {
+  min-width: 530px;
+  width: 100%;
+  font: 13px monospace;
+  fill: #425a50;
+}
+.scrubber,
+.keyline,
+.keyline span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.scrubber input[type="range"] {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  accent-color: #16654e;
+  min-width: 0;
+}
+.keyline {
+  flex-wrap: wrap;
+  margin-top: 18px;
+  font-size: 14px;
+  gap: 16px;
+}
+.keyline strong {
+  font-size: 14px;
+}
+.keyline b {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.comparison p {
+  margin-top: 20px;
+}
+dialog {
+  background: white;
+  color: #16382d;
+  border: 1px solid #bec9c1;
+  border-radius: 14px;
+  max-width: min(550px, 92vw);
+  padding: 26px;
+}
+dialog[open] {
+  animation: arrive 0.25s ease-out;
+}
+dialog::backdrop {
+  background: #10241d80;
+}
+dialog p,
+dialog select,
+dialog textarea {
+  margin-bottom: 16px;
+}
+dialog small[role="status"] {
+  margin-top: 12px;
+}
+@media (max-width: 650px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .track {
+    grid-row: 2;
+    grid-column: 1/-1;
+    height: 14px;
+  }
+  .metrics {
+    gap: 16px;
+  }
+  .comparison .tabs button {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+  .dial {
+    width: 44%;
+  }
+  .rings {
+    gap: 16px;
+  }
+  .keyline {
+    display: grid;
+  }
+  .comparison .tabs button svg {
+    width: 14px;
+  }
+  .scrubber {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace,
+  .plot polyline {
+    stroke-dasharray: none;
+  }
+  progress::-webkit-progress-value {
+    transition: none;
+  }
+}

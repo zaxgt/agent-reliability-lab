@@ -1,3 +1,4 @@
+import { Comparison, Sheets, summarize } from "./Comparison";
 import { useEffect, useRef, useState } from "react";
 import { Trend, Matrix } from "./Plots";
 import { token, hosted } from "./Auth";
@@ -134,13 +135,19 @@ export function History({
     </>
   );
 }
-function Breakdown({ rows }: { rows: Result[] }) {
+function Breakdown({
+  rows,
+  series,
+}: {
+  rows: Result[];
+  series: ReturnType<typeof summarize>;
+}) {
   const groups = [...new Set(rows.map((r) => r.model))];
   const errors = rows.filter((r) => !r.passed);
   return (
     <>
       <article>
-        <h3>Model comparison</h3>
+        <h3>Exact values</h3>
         <div className="scroll">
           <table>
             <thead>
@@ -158,33 +165,16 @@ function Breakdown({ rows }: { rows: Result[] }) {
               </tr>
             </thead>
             <tbody>
-              {groups.map((name) => {
-                const g = rows.filter((r) => r.model === name),
-                  n = g.length,
-                  ok = g.filter((r) => r.passed).length;
-                return (
-                  <tr key={name}>
-                    <td>{name}</td>
-                    <td>{pct(g.reduce((a, r) => a + r.score, 0) / n)}</td>
-                    <td className="green">{pct((ok / n) * 100)}</td>
-                    <td>{pct((100 * (n - ok)) / n)}</td>
-                    <td>
-                      {ms(
-                        g[0].latency === null
-                          ? null
-                          : g.reduce((a, r) => a + (r.latency || 0), 0) / n,
-                      )}
-                    </td>
-                    <td>
-                      {usd(
-                        g[0].cost === null
-                          ? null
-                          : g.reduce((a, r) => a + (r.cost || 0), 0),
-                      )}
-                    </td>
-                  </tr>
-                );
-              })}
+              {series.map(({ name, values: v }) => (
+                <tr key={name}>
+                  <td>{name}</td>
+                  <td>{pct(v[1]!)}</td>
+                  <td className="green">{pct(v[0]!)}</td>
+                  <td>{pct(v[2]!)}</td>
+                  <td>{ms(v[3])}</td>
+                  <td>{usd(v[4])}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -243,6 +233,7 @@ export function Report({ id, refresh }: { id: number; refresh: () => void }) {
   if (error) return <p role="alert">{error}</p>;
   if (!run) return <p>Loading results…</p>;
   const rows = run.results;
+  const series = summarize(rows);
   return (
     <>
       <div className="row spread">
@@ -256,6 +247,7 @@ export function Report({ id, refresh }: { id: number; refresh: () => void }) {
           </small>
         </div>
         <div className="row">
+          <Sheets rows={rows} series={series} />
           {["csv", "json"].map((ext) => (
             <a
               className="button"
@@ -291,7 +283,8 @@ export function Report({ id, refresh }: { id: number; refresh: () => void }) {
       </article>
       {rows.length > 0 && (
         <>
-          <Breakdown rows={rows} />
+          <Comparison series={series} />
+          <Breakdown rows={rows} series={series} />
           <Matrix rows={rows} />
           <article>
             <div className="row spread">

@@ -61,6 +61,7 @@ export function Trend({ runs }: { runs: Run[] }) {
         <>
           <div className="scroll">
             <svg
+              key={metric + dataset}
               viewBox="0 0 820 236"
               style={{ minWidth: 550, width: "100%" }}
               role="group"
@@ -92,6 +93,7 @@ export function Trend({ runs }: { runs: Run[] }) {
                 fill="#dcf0e5"
               />
               <polyline
+                pathLength="1"
                 fill="none"
                 stroke="#146652"
                 strokeWidth="3"

@@ -308,6 +308,18 @@ function Docs() {
         fraction of unique expected words present. Starts with is a custom
         prefix check registered in engine.py.
       </p>
+      <h3>Comparing models</h3>
+      <p>
+        Choose Bars for side-by-side values, Donut for a separate ring per
+        model, or Line to see cumulative results through each task. Drag the
+        slider to inspect earlier performance. The browser remembers your chart
+        choice.
+      </p>
+      <p>
+        Use Google Sheets to copy a model summary or task table. Paste it into
+        cell A1 in a new or existing sheet. Use JSON for the original multiline
+        answers.
+      </p>
       <h3>Reading reports</h3>
       <p>
         Accuracy averages task scores. Success counts scores meeting the
@@ -425,7 +437,7 @@ function App() {
           · Mock runs are free
         </small>
       </aside>
-      <main>
+      <main key={hash}>
         <div className="row spread">
           <h1>{names[index]}</h1>
           {index !== 6 && (

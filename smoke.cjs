@@ -31,6 +31,7 @@ const assert = require("node:assert/strict");
     };
     const shot = async (n) => {
       await p.evaluate(() => document.fonts.ready);
+      await p.waitForTimeout(810);
       await p.screenshot({ path: "screens/" + n + ".png" });
     };
     await p.goto("http://127.0.0.1:8767");
@@ -58,6 +59,75 @@ const assert = require("node:assert/strict");
     await p.locator("article pre").first().waitFor();
     await go("experiments");
     await p.locator(".history").filter({ hasText: "Sample" }).first().click();
+    const clickButton = (name) =>
+      p.getByRole("button", { name, exact: true }).click();
+    await p.locator(".bars").waitFor();
+    assert.equal(await p.locator(".bar").count(), 3);
+    await clickButton("Donut");
+    assert.deepEqual(
+      await p.locator(".dial text").allTextContents(),
+      await p.locator("tbody tr td:nth-child(3)").allTextContents(),
+    );
+    await shot("comparison");
+    for (const [metric, column] of [
+      ["Accuracy", 2],
+      ["Failure", 4],
+      ["Avg. latency", 5],
+      ["Est. cost", 6],
+      ["Success", 3],
+    ]) {
+      await clickButton(metric);
+      assert.deepEqual(
+        await p.locator(".dial text").allTextContents(),
+        await p
+          .locator("tbody tr td:nth-child(" + column + ")")
+          .allTextContents(),
+      );
+    }
+    await clickButton("Line");
+    await p.getByLabel("Inspect task").press("Home");
+    await p.getByText("Through task 1 of 16", { exact: true }).waitFor();
+    assert.equal(await p.locator(".trace").count(), 3);
+    await p.reload();
+    await p.locator(".trace").first().waitFor();
+    await p.setViewportSize({ width: 390, height: 844 });
+    await clickButton("Donut");
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    assert.equal(
+      await p
+        .locator(".arc")
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationName),
+      "none",
+    );
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.setViewportSize({ width: 1366, height: 860 });
+    await clickButton("Google Sheets");
+    const preview = p.getByLabel("Spreadsheet preview");
+    assert.equal((await preview.inputValue()).split("\n").length, 4);
+    await p.getByLabel("Export table").selectOption("1");
+    assert.equal((await preview.inputValue()).split("\n").length, 49);
+    await p.evaluate(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          writeText: async (text) => {
+            window.testCopy = text;
+          },
+        },
+      }),
+    );
+    await clickButton("Copy table");
+    assert.equal(
+      await p.evaluate(() => window.testCopy),
+      await preview.inputValue(),
+    );
+    await clickButton("Close");
+    await clickButton("Bars");
     await p.getByText("Failed only").click();
     await p.locator("summary").first().click();
     await p.getByText("Expected", { exact: true }).first().waitFor();
