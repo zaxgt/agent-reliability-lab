@@ -90,7 +90,7 @@ export function History({
           ))}
         </select>
         <small>
-          {filter === "All" ? "Includes sample runs · " : ""}Simulated costs ·
+          {filter === "All" ? "Includes sample runs · " : ""}Mock costs only ·
           No billing
         </small>
       </div>

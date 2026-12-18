@@ -12,7 +12,22 @@ const assert = require("node:assert/strict");
         .locator('a[href="#' + s + '"]')
         .first()
         .click();
-      await p.waitForURL("**/#" + s); await p.locator("main h1").filter({hasText:({datasets:"Datasets",settings:"Settings",new:"New experiment",compare:"Model comparisons",connect:"API integrations",dashboard:"Dashboard",experiments:"Experiments",docs:"Documentation"})[s]}).waitFor();
+      await p.waitForURL("**/#" + s);
+      await p
+        .locator("main h1")
+        .filter({
+          hasText: {
+            datasets: "Datasets",
+            settings: "Settings",
+            new: "New experiment",
+            compare: "Model comparisons",
+            connect: "API integrations",
+            dashboard: "Dashboard",
+            experiments: "Experiments",
+            docs: "Documentation",
+          }[s],
+        })
+        .waitFor();
     };
     const shot = async (n) => {
       await p.evaluate(() => document.fonts.ready);
@@ -24,19 +39,25 @@ const assert = require("node:assert/strict");
     await go("dashboard");
     await p.locator(".history").first().waitFor();
     await shot("dashboard");
-    await p.getByRole("button",{name:"Latency",exact:true}).click();
+    await p.getByRole("button", { name: "Latency", exact: true }).click();
     await p.locator(".plot svg").waitFor();
     await go("connect");
     await p.locator("[name=model]").fill("fake-model");
-    await p.route("https://mock.invalid/**",route=>route.fulfill({json:{choices:[{message:{content:"Billing"}}]}}));
-    await p.locator("[name=endpoint]").fill("https://mock.invalid/v1/chat/completions");
-    p.once("dialog", dialog=>dialog.accept());
+    await p.route("https://mock.invalid/**", (route) =>
+      route.fulfill({
+        json: { choices: [{ message: { content: "Billing" } }] },
+      }),
+    );
+    await p
+      .locator("[name=endpoint]")
+      .fill("https://mock.invalid/v1/chat/completions");
+    p.once("dialog", (dialog) => dialog.accept());
     await p.getByText("Review requests").click();
     await p.locator(".matrix").first().waitFor();
     await p.locator(".matrix button").first().click();
     await p.locator("article pre").first().waitFor();
     await go("experiments");
-    await p.locator(".history").filter({hasText:"Sample"}).first().click();
+    await p.locator(".history").filter({ hasText: "Sample" }).first().click();
     await p.getByText("Failed only").click();
     await p.locator("summary").first().click();
     await p.getByText("Expected", { exact: true }).first().waitFor();

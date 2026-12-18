@@ -83,7 +83,7 @@ def setup():
 def api(path, body=None):
     if body is not None:
         if path=="submit":
-            if not isinstance(body,dict):
+            if not isinstance(body,dict) or not isinstance(body.get("tasks"),list):
                 raise ValueError("Provide a dataset and results")
             evaluator=body.get("evaluator","Exact match")
             if evaluator not in SCORERS or any(not isinstance(t,dict) or not isinstance(t.get("actual"),str) for t in body.get("tasks") or []):

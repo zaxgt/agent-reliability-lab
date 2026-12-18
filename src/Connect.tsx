@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { api, base, type State, type Task } from "./types";
 import { hosted, token } from "./Auth";
 export function Connect({ state }: { state: State }) {
@@ -7,6 +7,7 @@ export function Connect({ state }: { state: State }) {
     [busy, wait] = useState(false);
   const dataset = state.datasets.find((d) => d.id === id)!;
   const controller = useRef<AbortController | null>(null);
+  useEffect(() => () => controller.current?.abort(), []);
   const url = new URL(base + "submit", location.href);
   return (
     <>
@@ -52,6 +53,7 @@ export function Connect({ state }: { state: State }) {
             try {
               const tasks: Task[] = [];
               for (const task of dataset.tasks) {
+                control.signal.throwIfAborted();
                 status(
                   "Request " +
                     (tasks.length + 1) +
