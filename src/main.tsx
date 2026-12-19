@@ -239,7 +239,7 @@ function Preferences({ state, refresh }: Props) {
         <label>
           Default history filter
           <select
-            defaultValue={localStorage.scope || "All"}
+            defaultValue={localStorage.scope || "My runs"}
             onChange={(e) => (localStorage.scope = e.target.value)}
           >
             {["All", "My runs", "Samples"].map((v) => (

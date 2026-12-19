@@ -73,7 +73,7 @@ export function History({
   runs: Run[];
   dashboard: boolean;
 }) {
-  const [filter, set] = useState(localStorage.scope || "All");
+  const [filter, set] = useState(localStorage.scope || "My runs");
   const list = runs.filter(
     (r) => filter === "All" || r.sample === (filter === "Samples"),
   );
@@ -111,7 +111,12 @@ export function History({
           )}
         </div>
         {!list.length && (
-          <p>No experiments here yet. Create a run or change the filter.</p>
+          <p>
+            No experiments here yet. <a href="#new">Create a run</a>
+            {filter === "My runs" && runs.some((run) => run.sample) && (
+              <> or <button type="button" onClick={() => set("Samples")}>View samples</button></>
+            )}
+          </p>
         )}
         {list.slice(0, dashboard ? 5 : undefined).map((r) => (
           <a className="history" key={r.id} href={"#run/" + r.id}>
