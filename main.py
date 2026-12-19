@@ -25,7 +25,11 @@ async def lifespan(app):
         yield
 
 app = FastAPI(lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=[os.getenv("FRONTEND_ORIGIN","http://localhost:5173")],
+origin = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+origins = [origin]
+if origin == "https://agent-reliability-lab-brown.vercel.app":
+    origins.append("https://arl-hq.vercel.app")
+app.add_middleware(CORSMiddleware,allow_origins=origins,
                    allow_methods=["GET","POST"],allow_headers=["Content-Type","Authorization"])
 
 @app.get("/health")

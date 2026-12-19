@@ -1,6 +1,6 @@
 # Agent Reliability Lab
 
-[Open the hosted lab](https://agent-reliability-lab-brown.vercel.app) · [API health](https://agent-reliability-lab.onrender.com/health)
+[Open the hosted lab](https://arl-hq.vercel.app) · [API health](https://agent-reliability-lab.onrender.com/health)
 
 Compare agent configurations on identical tasks, inspect individual failures and score recorded outputs from your own code. Local mock agents run without an account or paid model.
 
